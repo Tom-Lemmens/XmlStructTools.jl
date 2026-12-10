@@ -6,10 +6,7 @@ on:
       subdir:
         required: true
         type: string
-    secrets:
-      DOCUMENTER_KEY:
-        required: true
-        
+
 jobs:
   build:
     permissions:
@@ -39,5 +36,5 @@ jobs:
           Pkg.instantiate()'
       - name: Build and deploy
         env:
-          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: julia --project=docs/ docs/make.jl
